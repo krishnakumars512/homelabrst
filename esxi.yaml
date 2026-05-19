@@ -1,19 +1,12 @@
 - name: Manage Standalone ESXi VM
   hosts: localhost
   gather_facts: no
-
-
+  
   tasks:
     - name: Include vars of stuff.yaml into the 'stuff' variable (2.2).
       ansible.builtin.include_vars:
         file: vars.yaml
-        name: labvars
-    
-
-    # - name: print vars
-    #   ansible.builtin.debug:
-    #     msg : "{{ labvars.esxi_credentials. }}"
-      
+        name: labvars 
 
     - name: Power off the VM
       community.vmware.vmware_guest_powerstate:
@@ -47,6 +40,5 @@
         state: powered-on 
       loop: "{{ labvars.vms }}"
 
-
     - name: execute install script
-      command: "pythonn3 eveng.py"
+      command: "python3 eveng.py"
