@@ -1,6 +1,6 @@
 ---
 esxi_credentials:
-  password: 'IPr@1234'
+  password: 'xxxx'
   user: root
 
 vms:
