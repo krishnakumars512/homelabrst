@@ -1,0 +1,52 @@
+- name: Manage Standalone ESXi VM
+  hosts: localhost
+  gather_facts: no
+
+
+  tasks:
+    - name: Include vars of stuff.yaml into the 'stuff' variable (2.2).
+      ansible.builtin.include_vars:
+        file: vars.yaml
+        name: labvars
+    
+
+    # - name: print vars
+    #   ansible.builtin.debug:
+    #     msg : "{{ labvars.esxi_credentials. }}"
+      
+
+    - name: Power off the VM
+      community.vmware.vmware_guest_powerstate:
+        hostname: "{{ esxi_host }}"
+        username: "{{ labvars.esxi_credentials.user }}"
+        password: "{{ labvars.esxi_credentials.password }}"
+        validate_certs: no
+        name: "{{ item.vm_name }}"
+        state: powered-off # Use shutdown-guest for a soft stop
+      loop: "{{ labvars.vms }}"
+
+    - name: Revert to snapshot
+      community.vmware.vmware_guest_snapshot:
+        username: "{{ labvars.esxi_credentials.user }}"
+        password: "{{ labvars.esxi_credentials.password }}"
+        validate_certs: no
+        datacenter: "ha-datacenter"
+        folder: /ha-datacenter/vm
+        name: "{{ item.vm_name }}"
+        state: revert
+        snapshot_name: "{{ item.snap_to_restore  }}"
+      loop: "{{ labvars.vms }}"
+
+    - name: Power off the VM
+      community.vmware.vmware_guest_powerstate:
+        hostname: "{{ esxi_host }}"
+        username: "{{ labvars.esxi_credentials.user }}"
+        password: "{{ labvars.esxi_credentials.password }}"
+        validate_certs: no
+        name: "{{ item.vm_name }}"
+        state: powered-on 
+      loop: "{{ labvars.vms }}"
+
+
+    - name: execute install script
+      command: "pythonn3 eveng.py"
