@@ -4,18 +4,14 @@ esxi_credentials:
   user: root
 
 vms:
-- { esxi_host: 10.0.0.127, vm_name: 'FTD1', snap_to_restore: 'initial' }
-- { esxi_host: 10.0.0.127, vm_name: 'FTD2', snap_to_restore: 'initial' }
-- { esxi_host: 10.0.0.127, vm_name: 'FMCftd', snap_to_restore: 'initial' }
-- { esxi_host: 10.0.0.127, vm_name: 'Sales-PC', snap_to_restore: 'initial' }
-- { esxi_host: 10.0.0.127, vm_name: 'Finance-PC', snap_to_restore: 'initial' }
-- { esxi_host: 10.0.0.127, vm_name: 'Engineering-PC', snap_to_restore: 'initial' }
-- { esxi_host: 10.0.0.127, vm_name: 'Marketing-PC', snap_to_restore: 'initial' }
-- { esxi_host: 10.0.0.127, vm_name: 'Branch-PC', snap_to_restore: 'initial' }
+- { esxi_host: 1.1.1.1, vm_name: 'abc1', snap_to_restore: 'initial' }
+- { esxi_host: 2.2.2.2, vm_name: 'abc2', snap_to_restore: 'initial' }
+- { esxi_host: 1.1.1.1, vm_name: 'abc3', snap_to_restore: 'initial' }
+- { esxi_host: 1.1.1.1, vm_name: 'abc4', snap_to_restore: 'initial' }
 
 eveng:
-- { eve_ip: 10.0.7.27, lab_path: "root/IPRULERS-CCIE-SEC-V61.unl", user: "admin", password: "iprulers" }
-- { eve_ip: 10.0.2.20, lab_path: "root/IPRULERS-CCIE-SEC-V61.unl", user: "admin", password: "iprulers" }
+- { eve_ip: 10.0.7.27, lab_path: "mynetworklab1.unl", user: "admin", password: "xxxxxx" }
+- { eve_ip: 10.0.2.20, lab_path: "mynetworklab2.unl", user: "admin", password: "xxxxxx" }
 
 # IPRULERS-CCIE-SEC-V61.unl --- 10.0.7.27
 # IPRULERS-CCIE-SEC-V61.unl - 10.0.2.20
